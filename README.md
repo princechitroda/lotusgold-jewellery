@@ -165,22 +165,40 @@ the two faces that set the first paint preloaded.
 ## QA
 
 ```bash
-npm run qa
+npm run qa        # behaviour + screenshots
+npm run audit     # cross-device layout and touch targets
+npm run check     # build, then both
 ```
 
-Loads every page at desktop and mobile widths, captures full-page screenshots into `.qa/`,
-records console and JS errors, and drives the real flows: filtering, quick-add, cart
-persistence, variant selection, the 3D viewer, search, COD totals, form validation, and
-checkout completion.
+`qa` loads every page at desktop and mobile widths over a local server, captures full-page
+screenshots into `.qa/`, records console and JS errors, and drives the real flows: filtering,
+quick-add, cart persistence, variant selection, the 3D viewer, search, COD totals, form
+validation, and checkout completion.
+
+`audit` loads every page at ten real device widths from 320px to 1920px and fails on
+horizontal overflow, elements escaping the viewport, touch targets under 44×44px, and
+controls packed closer than 8px. Thresholds come from the ui-ux-pro-max UX database
+(`.claude/skills/ui-ux-pro-max/data/ux-guidelines.csv`).
 
 ---
 
-## Accessibility
+## Accessibility and touch
 
 Keyboard reachable throughout, visible gold focus rings, `Escape` closes every overlay,
 skip link, labelled controls and live regions on the cart and quantity steppers. Colour
 contrast targets WCAG AA against the dark ground. All motion respects
 `prefers-reduced-motion`.
+
+Touch sizing is applied on the *pointer*, not the width — `(hover: none), (pointer: coarse)` —
+so a touchscreen laptop gets the larger targets and a narrow desktop window does not.
+Controls meet 44×44px with 8px separation, taps lose the 300ms delay and the grey highlight,
+and overlays contain their scroll so the page behind them stays put. Anything that reveals on
+hover (quick-add, collection blurbs) is pinned open where there is no pointer.
+
+Below 400px the brand tagline and the header search icon step aside so the wordmark and the
+bag both fit at 320px; search moves into the menu rather than disappearing.
+
+`npm run audit` enforces all of this.
 
 ---
 

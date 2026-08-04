@@ -410,7 +410,18 @@
       lastFocus?.focus();
     };
 
-    $$('[data-search-open]').forEach((b) => b.addEventListener('click', open));
+    $$('[data-search-open]').forEach((b) =>
+      b.addEventListener('click', () => {
+        // The search entry inside the mobile menu has to close it first,
+        // otherwise the menu covers the overlay.
+        const nav = $('[data-mobile-nav]');
+        if (nav?.classList.contains('is-open')) {
+          nav.classList.remove('is-open');
+          $('[data-nav-open]')?.setAttribute('aria-expanded', 'false');
+        }
+        open();
+      })
+    );
     $('[data-search-close]', overlay)?.addEventListener('click', close);
     overlay.addEventListener('click', (e) => {
       if (e.target === overlay) close();

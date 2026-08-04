@@ -463,6 +463,24 @@
   margin-bottom: var(--sp-4);
 }
 
+.mobile-nav__search {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  width: 100%;
+  padding: 0.9rem 1rem;
+  margin-bottom: 0.6rem;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  color: var(--gold-200);
+  font-size: var(--step-0);
+  text-align: left;
+}
+
+.mobile-nav__search:hover {
+  background: rgba(201, 162, 39, 0.08);
+}
+
 .mobile-nav a {
   font-family: var(--font-display);
   font-size: var(--step-3);
@@ -1280,5 +1298,206 @@
 
   .product-card__name {
     font-size: var(--step-0);
+  }
+}
+
+/* =========================================================================
+   Touch and small-screen refinements
+   -------------------------------------------------------------------------
+   Sizing floors here come from the ui-ux-pro-max UX database: 44×44px minimum
+   touch targets, 8px minimum spacing between them. They are applied on the
+   pointer rather than the width, so a touchscreen laptop gets them too and a
+   narrow desktop window does not.
+   ========================================================================= */
+
+@media (hover: none), (pointer: coarse) {
+  /* Kill the ~300ms synthetic click delay and the grey tap flash. */
+  a,
+  button,
+  input,
+  select,
+  textarea,
+  [role='tab'] {
+    touch-action: manipulation;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  .icon-btn {
+    width: 46px;
+    height: 46px;
+  }
+
+  .header__actions {
+    gap: 0.5rem;
+  }
+
+  .brand {
+    padding-block: 0.25rem;
+  }
+
+  .qty button {
+    width: 44px;
+    height: 44px;
+  }
+
+  .qty span,
+  .qty input {
+    min-width: 44px;
+  }
+
+  .link {
+    padding-block: 0.75em;
+  }
+
+  .btn--sm {
+    padding: 1.05em 1.5em;
+  }
+
+  .swatch {
+    min-height: 48px;
+    min-width: 3.4rem;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .swatches {
+    gap: 0.55rem;
+  }
+
+  .footer__list {
+    gap: 0.9rem;
+  }
+
+  .footer__list a {
+    padding-block: 0.35rem;
+  }
+
+  .filter-list button {
+    padding-block: 0.85rem;
+  }
+
+  .crumbs a {
+    min-height: 44px;
+    display: inline-flex;
+    align-items: center;
+  }
+
+  /* A 16px-tall range track is unusable with a thumb. Give it real height
+     while keeping the visible rail thin. */
+  .price-slider {
+    height: 44px;
+    background: transparent;
+  }
+
+  .price-slider::-webkit-slider-runnable-track {
+    height: 3px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.14);
+  }
+
+  .price-slider::-moz-range-track {
+    height: 3px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.14);
+  }
+
+  .price-slider::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    width: 26px;
+    height: 26px;
+    margin-top: -11.5px;
+    border-radius: 50%;
+    background: var(--gold-300);
+    border: 0;
+  }
+
+  .price-slider::-moz-range-thumb {
+    width: 26px;
+    height: 26px;
+    border-radius: 50%;
+    background: var(--gold-300);
+    border: 0;
+  }
+
+  /* Anything hover-revealed has to be visible without a pointer. */
+  .tile__blurb {
+    max-height: 6rem;
+    opacity: 1;
+  }
+}
+
+/* Scrolling inside an overlay must not chain to the page behind it —
+   that "the background moved while I was scrolling the menu" feeling. */
+.drawer__body,
+.mobile-nav,
+.search-overlay__panel,
+.filters {
+  overscroll-behavior: contain;
+}
+
+/* -------------------------------------------------- very small screens */
+
+/* At 320–400px the wordmark, its tagline and three icon buttons cannot all
+   fit. The tagline is unreadable at that size anyway, and search belongs in
+   the menu on a phone — so both step aside and the brand keeps its name. */
+@media (max-width: 400px) {
+  :root {
+    --gutter: 0.9rem;
+  }
+
+  .brand__word {
+    font-size: 0.98rem;
+  }
+
+  .brand__word small {
+    display: none;
+  }
+
+  .brand__mark {
+    width: 34px;
+    height: 34px;
+  }
+
+  .header__actions [data-search-open] {
+    display: none;
+  }
+
+  .header__inner {
+    gap: 0.5rem;
+  }
+}
+
+/* Controls that sit just under the 44px floor once their padding resolves.
+   Setting a floor is more reliable than tuning em-based padding per control. */
+@media (hover: none), (pointer: coarse) {
+  .btn,
+  .link,
+  .select,
+  .input,
+  .swatch,
+  .brand,
+  .filter-list button,
+  .footer__list a {
+    min-height: 44px;
+  }
+
+  .link,
+  .footer__list a,
+  .filter-list button,
+  .cart-row__title a,
+  .line-item__name a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+  }
+
+  .filter-list button {
+    justify-content: space-between;
+    width: 100%;
+  }
+
+  .filter-list {
+    gap: 0.5rem;
   }
 }
