@@ -16,10 +16,18 @@
       box.hidden = true;
       return;
     }
-    // Recommend against the most expensive thing in the bag, minus what's in it.
+    // Anchor on the most expensive piece in the bag, then bias the row toward
+    // categories the bag doesn't already have — "goes well with" should
+    // complete a look, not offer four more of the same thing.
     const anchor = lines.slice().sort((a, b) => b.unitPrice - a.unitPrice)[0];
     const inBag = new Set(lines.map((l) => l.handle));
-    const picks = related(anchor.handle, 8).filter((p) => !inBag.has(p.handle)).slice(0, 4);
+    const bagCategories = new Set(lines.map((l) => l.product.category));
+    const perCategory = {};
+    const picks = related(anchor.handle, products.length)
+      .filter((p) => !inBag.has(p.handle))
+      .sort((a, b) => Number(bagCategories.has(a.category)) - Number(bagCategories.has(b.category)))
+      .filter((p) => (perCategory[p.category] = (perCategory[p.category] || 0) + 1) <= 2)
+      .slice(0, 4);
     if (!picks.length) {
       box.hidden = true;
       return;

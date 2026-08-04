@@ -165,10 +165,19 @@
   letter-spacing: var(--tracking-wide);
   text-transform: uppercase;
   color: var(--gold-200);
-  height: 40px;
+  min-height: 40px;
   display: grid;
   place-items: center;
   overflow: hidden;
+}
+
+/* Narrow screens: let a long message take a second line rather than clip it. */
+@media (max-width: 640px) {
+  .announce {
+    letter-spacing: 0.1em;
+    padding-block: 0.5rem;
+    line-height: 1.35;
+  }
 }
 
 .announce__track {
@@ -176,12 +185,15 @@
   place-items: center;
 }
 
+/* The messages share one grid cell, so a plain crossfade would show two lines
+   of text on top of each other. The outgoing one leaves first; the incoming one
+   waits for it. */
 .announce__item {
   grid-area: 1 / 1;
   opacity: 0;
   visibility: hidden;
-  translate: 0 90%;
-  transition: opacity 600ms var(--ease), translate 600ms var(--ease), visibility 600ms;
+  translate: 0 -110%;
+  transition: opacity 260ms var(--ease-soft), translate 260ms var(--ease-soft), visibility 260ms;
   text-align: center;
   padding-inline: 1rem;
 }
@@ -190,6 +202,16 @@
   opacity: 1;
   visibility: visible;
   translate: 0 0;
+  transition: opacity 320ms var(--ease) 280ms, translate 380ms var(--ease) 280ms, visibility 320ms 280ms;
+}
+
+/* Incoming rises from below; outgoing continues upward and out. */
+.announce__item:not(.is-on) {
+  translate: 0 -110%;
+}
+
+.announce__item.is-next {
+  translate: 0 110%;
 }
 
 /* --------------------------------------------------------------- header */

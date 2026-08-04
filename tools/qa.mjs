@@ -53,8 +53,17 @@ async function open(page, file, query) {
 
 /* ------------------------------------------------- desktop + mobile shots */
 
+/** Cart and checkout only tell their story with something in the bag. */
+const SEED = [
+  { handle: 'jaipur-jhumka', variantId: 'jaipur-jhumka--default', qty: 1 },
+  { handle: 'solitaire-halo-ring', variantId: 'solitaire-halo-ring--16', qty: 2 },
+  { handle: 'kundan-choker', variantId: 'kundan-choker--18 in', qty: 1 },
+];
+
 for (const [width, height, tag] of [[1440, 950, 'desktop'], [390, 844, 'mobile']]) {
   const page = await browser.newPage({ viewport: { width, height }, deviceScaleFactor: 1 });
+  await open(page, 'index.html', '');
+  await page.evaluate((seed) => localStorage.setItem('lg-cart-v1', JSON.stringify(seed)), SEED);
   for (const [file, query] of PAGES) {
     const errs = await open(page, file, query);
     // Reveal-on-scroll means a full-page shot needs a scroll pass first.
@@ -93,6 +102,9 @@ async function check(label, fn) {
 }
 
 await open(page, 'shop.html', '');
+await page.evaluate(() => localStorage.removeItem('lg-cart-v1'));
+await page.reload({ waitUntil: 'domcontentloaded' });
+await page.waitForTimeout(500);
 
 await check('shop renders all products', async () => {
   const n = await page.locator('.product-card').count();

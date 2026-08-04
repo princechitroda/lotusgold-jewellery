@@ -145,11 +145,16 @@
     const items = $$('[data-announce] .announce__item');
     if (items.length < 2) return;
     let i = 0;
+    // Stage the next message below the bar so it rises in as the current one
+    // leaves upward, instead of the two dissolving through each other.
+    items[(i + 1) % items.length].classList.add('is-next');
     setInterval(() => {
-      items[i].classList.remove('is-on');
+      items[i].classList.remove('is-on', 'is-next');
       i = (i + 1) % items.length;
       items[i].classList.add('is-on');
-    }, 4200);
+      items[i].classList.remove('is-next');
+      items[(i + 1) % items.length].classList.add('is-next');
+    }, 4600);
   }
 
   /* ------------------------------------------------------------- toasts */
