@@ -8,8 +8,9 @@
 
 import { chromium } from 'playwright';
 import { resolve, dirname, join } from 'node:path';
-import { fileURLToPath, pathToFileURL } from 'node:url';
+import { fileURLToPath } from 'node:url';
 import { mkdirSync } from 'node:fs';
+import { startServer } from './serve.mjs';
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const OUT = resolve(process.argv[2] || join(ROOT, '.qa'));
@@ -27,6 +28,10 @@ const PAGES = [
   ['cart.html', ''],
   ['checkout.html', ''],
 ];
+
+// Over HTTP, not file://: Chrome blocks self-hosted fonts from a null origin,
+// and screenshots without the real typefaces aren't worth much.
+const site = await startServer(ROOT);
 
 const browser = await chromium.launch({
   executablePath: '/opt/pw-browsers/chromium-1194/chrome-linux/chrome',
@@ -46,8 +51,10 @@ async function open(page, file, query) {
       errs.push('console: ' + m.text());
     }
   });
-  await page.goto(pathToFileURL(join(ROOT, file)).href + query, { waitUntil: 'domcontentloaded' });
-  await page.waitForTimeout(700);
+  await page.goto(`${site.origin}/${file}${query}`, { waitUntil: 'domcontentloaded' });
+  // Give webfonts a beat to land before anything is measured or captured.
+  await page.evaluate(() => document.fonts.ready).catch(() => {});
+  await page.waitForTimeout(600);
   return errs;
 }
 
@@ -274,6 +281,7 @@ await check('wholesale form validates then confirms', async () => {
 
 await page.close();
 await browser.close();
+await site.close();
 
 console.log('\nBehaviour:\n' + flow.join('\n'));
 console.log(`\nScreenshots → ${OUT}`);

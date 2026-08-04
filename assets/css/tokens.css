@@ -255,8 +255,14 @@ p {
   color: var(--ink-mute);
 }
 
+/* Cormorant defaults to oldstyle figures, which is lovely for editorial
+   numerals but wrong for a price: the same ₹699 would sit differently on a
+   product card (Jost, lining) than on the product page (Cormorant, oldstyle).
+   Prices are transactional data — pin them to lining, tabular figures
+   everywhere. Display numerals elsewhere keep the typeface's character. */
 .rupee {
-  font-feature-settings: 'tnum';
+  font-variant-numeric: lining-nums tabular-nums;
+  font-feature-settings: 'lnum' 1, 'tnum' 1;
 }
 
 /* --------------------------------------------------------------- layout */

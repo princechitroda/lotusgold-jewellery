@@ -113,8 +113,8 @@ Work in this phase:
 - Google Business Profile linked from both store locations
 - SEO: the build already ships `JewelryStore` and `Product` structured data, meta descriptions
   and Open Graph tags — this phase adds sitemap, robots and Search Console
-- Self-host the two webfonts (currently on Google Fonts) — removes a third-party dependency and
-  a round trip on first paint
+- Carry the self-hosted fonts across as theme assets (already done here — see `npm run fonts`);
+  they must not revert to a Google Fonts link during the Shopify port
 - Performance pass on real devices over a 4G connection; the audience is mobile-first
 - Cross-browser and real-device testing, including a low-end Android where WebGL will fall back
 - A staff walkthrough: how to add a product, change a price, read an order

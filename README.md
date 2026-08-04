@@ -13,8 +13,10 @@ npm run build        # assemble src/ → HTML at the repo root
 npm run serve        # http://localhost:4173
 ```
 
-The built pages also open straight off the filesystem — double-click `index.html`. No
-bundler, no framework, no runtime dependencies.
+No bundler, no framework, no runtime dependencies. **View it over `npm run serve`, not by
+double-clicking `index.html`** — the fonts are self-hosted, and Chrome refuses to load a font
+from a `file://` page. Everything else works either way; from the filesystem you'd just get
+the fallback typefaces.
 
 ---
 
@@ -139,12 +141,24 @@ Tokens live in `assets/css/tokens.css`.
 - **Accent** gold foil, `#8A6D1F` → `#FBF1CF`, used as gradient rather than flat fill
 - **Support** maroon `#7B1E28`, from the storefront signage — sale and wholesale only
 - **Type** Cormorant Garamond (display) over Jost (UI), with system fallbacks that hold the
-  layout if the webfonts are slow
+  layout if the webfonts are slow. Prices are pinned to lining, tabular figures — Cormorant
+  defaults to oldstyle, which is right for editorial numerals and wrong for a price tag
 - **Motion** 520–900ms, `cubic-bezier(.22,1,.36,1)`. Reveals, glints and rotation only —
   nothing bounces. Fully disabled under `prefers-reduced-motion`.
 
-Fonts currently load from Google Fonts. Self-hosting them is a 30-minute job and worth doing
-before launch; the fallback stack is already tuned so nothing shifts.
+### Fonts
+
+Both faces are **self-hosted** — no request to Google, no extra DNS lookup, nothing to fail on
+a slow mobile connection. `npm run fonts` re-fetches them:
+
+```bash
+npm run fonts        # → assets/fonts/*.woff2 + assets/css/fonts.css
+```
+
+They're variable fonts (`wght@300..700`), so one file per family and style covers every weight
+in the design and comes in smaller than the static instances would. Latin and latin-ext only —
+latin-ext is what carries ₹ (U+20B9). 184 KB total across six faces, `font-display: swap`, with
+the two faces that set the first paint preloaded.
 
 ---
 
@@ -176,7 +190,7 @@ contrast targets WCAG AA against the dark ground. All motion respects
   off to WhatsApp. Wiring is a Shopify-side task.
 - The Instagram section is a static grid; the live build should use the Basic Display API or
   a scheduled sync rather than a client-side embed.
-- The store locator uses a styled placeholder rather than an embedded map, to avoid shipping
-  a third-party script and an API key into a concept build.
+- The store locator is a stylised panel rather than an embedded map, to avoid shipping a
+  third-party script and an API key into a concept build. Both pins link out to Google Maps.
 - Product copy, prices and review counts are representative and need the client's real
   catalogue.
