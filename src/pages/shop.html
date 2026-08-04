@@ -1,0 +1,85 @@
+<!--@ {
+  "title": "Shop All Designs — Lotus Gold Jewellery",
+  "desc": "Browse 1gm gold rings, earrings, neck pieces and bangles with a premium anti-tarnish finish. Filter by category, collection and price. Free delivery over ₹999.",
+  "pageScript": "shop.js"
+} -->
+
+<div class="page-head">
+  <div class="shell">
+    <ul class="crumbs">
+      <li><a href="index.html">Home</a></li>
+      <li data-crumb>Shop</li>
+    </ul>
+    <h1 class="page-head__title" data-shop-title>All Designs</h1>
+    <p class="lede" data-shop-blurb>
+      Every piece is 1gm gold plated over a nickel-free base, at one fixed price — the rate never
+      moves with the market.
+    </p>
+  </div>
+</div>
+
+<section class="section section--tight">
+  <div class="shell">
+    <div class="shop-layout">
+
+      <aside class="filters" data-filters aria-label="Product filters">
+        <div style="display:flex;justify-content:space-between;align-items:center">
+          <span class="eyebrow">Filter</span>
+          <button class="icon-btn" type="button" data-filters-close aria-label="Close filters" style="display:none">
+            <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M2 2l12 12M14 2L2 14" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>
+          </button>
+        </div>
+
+        <div class="filter-group">
+          <h2 class="filter-group__title">Category</h2>
+          <div class="filter-list" data-filter-categories></div>
+        </div>
+
+        <div class="filter-group">
+          <h2 class="filter-group__title">Collection</h2>
+          <div class="filter-list" data-filter-collections></div>
+        </div>
+
+        <div class="filter-group">
+          <h2 class="filter-group__title">Price</h2>
+          <label class="sr-only" for="price-max">Maximum price</label>
+          <input class="price-slider" id="price-max" type="range" min="250" max="2900" step="50" value="2900" data-filter-price>
+          <p class="muted" style="font-size:var(--step--1)">Up to <span class="rupee" data-price-label>₹2,900</span></p>
+        </div>
+
+        <button class="btn btn--ghost btn--sm" type="button" data-filter-clear>Clear all filters</button>
+      </aside>
+
+      <div>
+        <div class="shop-toolbar">
+          <p class="shop-count" data-shop-count>Loading…</p>
+          <div style="display:flex;gap:.75rem;align-items:center">
+            <button class="btn btn--ghost btn--sm filters-toggle" type="button" data-filters-open>
+              Filters
+            </button>
+            <label class="shop-sort">
+              <span>Sort</span>
+              <select class="select" data-sort>
+                <option value="featured">Featured</option>
+                <option value="price-asc">Price: low to high</option>
+                <option value="price-desc">Price: high to low</option>
+                <option value="rating">Top rated</option>
+                <option value="new">Newest</option>
+              </select>
+            </label>
+          </div>
+        </div>
+
+        <div class="chips" data-chips></div>
+        <div class="grid-products" data-shop-grid data-reveal-group="60"></div>
+
+        <div class="empty-state" data-shop-empty hidden>
+          <img src="assets/img/brand/lotus-mark-plain.svg" alt="" width="64" height="64" style="opacity:.35">
+          <p>Nothing matches those filters yet.</p>
+          <button class="btn btn--ghost" type="button" data-filter-clear>Clear filters</button>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>

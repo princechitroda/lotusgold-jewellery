@@ -1,0 +1,32 @@
+<aside class="drawer" data-cart-drawer aria-label="Shopping bag" aria-hidden="true">
+  <div class="drawer__head">
+    <h2 class="drawer__title">Your Bag</h2>
+    <button class="icon-btn" type="button" data-cart-close aria-label="Close bag">
+      <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M2 2l12 12M14 2L2 14" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>
+    </button>
+  </div>
+  <div class="drawer__body" data-cart-body></div>
+  <div class="drawer__foot" data-cart-foot hidden>
+    <p class="muted" style="font-size:var(--step--2)" data-cart-note></p>
+    <div class="totals-row"><span>Subtotal</span><span class="rupee" data-cart-subtotal>₹0</span></div>
+    <div class="totals-row"><span>Delivery</span><span data-cart-shipping>Free</span></div>
+    <div class="totals-row totals-row--grand"><span>Total</span><strong class="rupee" data-cart-total>₹0</strong></div>
+    <a class="btn btn--block" href="checkout.html">Checkout</a>
+    <a class="btn btn--light btn--block" href="cart.html">View full bag</a>
+  </div>
+</aside>
+
+<div class="search-overlay" data-search aria-hidden="true">
+  <div class="search-overlay__panel">
+    <div class="shell">
+      <div class="search-overlay__bar">
+        <svg width="20" height="20" viewBox="0 0 18 18" fill="none" aria-hidden="true"><circle cx="8" cy="8" r="5.6" stroke="currentColor" stroke-width="1.3"/><path d="M12.2 12.2L16 16" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/></svg>
+        <input class="search-overlay__input" type="search" placeholder="Search jhumkas, rings, kundan…" data-search-input aria-label="Search products">
+        <button class="icon-btn" type="button" data-search-close aria-label="Close search">
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M2 2l12 12M14 2L2 14" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>
+        </button>
+      </div>
+      <div class="search-overlay__results" data-search-results></div>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 1250" width="1000" height="1250" role="img" data-view="detail">
+<defs>
+  <radialGradient id="bg" cx="42%" cy="34%" r="82%">
+    <stop offset="0" stop-color="#12403A"/>
+    <stop offset="52%" stop-color="#0A2A26"/>
+    <stop offset="100%" stop-color="#04120F"/>
+  </radialGradient>
+  <radialGradient id="bloom" cx="50%" cy="50%" r="50%">
+    <stop offset="0" stop-color="#E8C766" stop-opacity=".34"/>
+    <stop offset="55%" stop-color="#C9A227" stop-opacity=".10"/>
+    <stop offset="100%" stop-color="#C9A227" stop-opacity="0"/>
+  </radialGradient>
+  <linearGradient id="gold" x1="8%" y1="0%" x2="92%" y2="100%">
+    <stop offset="0" stop-color="#7E6119"/>
+    <stop offset="18%" stop-color="#E8C766"/>
+    <stop offset="34%" stop-color="#FBF1CF"/>
+    <stop offset="50%" stop-color="#C9A227"/>
+    <stop offset="68%" stop-color="#F3DFA0"/>
+    <stop offset="84%" stop-color="#A67C1E"/>
+    <stop offset="100%" stop-color="#6E5416"/>
+  </linearGradient>
+  <linearGradient id="goldSoft" x1="0%" y1="0%" x2="100%" y2="100%">
+    <stop offset="0" stop-color="#C9A227"/>
+    <stop offset="45%" stop-color="#F0DC9E"/>
+    <stop offset="100%" stop-color="#8A6D1F"/>
+  </linearGradient>
+  <radialGradient id="stone" cx="36%" cy="30%" r="72%">
+    <stop offset="0" stop-color="#FFFFFF"/>
+    <stop offset="46%" stop-color="#F0E8DA"/>
+    <stop offset="100%" stop-color="#B8A98F"/>
+  </radialGradient>
+  <linearGradient id="sheen" x1="0%" y1="0%" x2="100%" y2="0%">
+    <stop offset="0" stop-color="#fff" stop-opacity="0"/>
+    <stop offset="50%" stop-color="#fff" stop-opacity=".55"/>
+    <stop offset="100%" stop-color="#fff" stop-opacity="0"/>
+  </linearGradient>
+  <filter id="soft" x="-30%" y="-30%" width="160%" height="160%">
+    <feGaussianBlur stdDeviation="12"/>
+  </filter>
+  <filter id="cast" x="-40%" y="-40%" width="180%" height="180%">
+    <feDropShadow dx="0" dy="14" stdDeviation="18" flood-color="#000" flood-opacity=".45"/>
+  </filter>
+</defs>
+<rect width="1000" height="1250" fill="url(#bg)"/>
+<ellipse cx="500" cy="600" rx="420" ry="420" fill="url(#bloom)"/>
+<circle cx="629.18" cy="880.55" r="1.77" fill="#F3DFA0" opacity="0.51"/><circle cx="545.84" cy="33.68" r="3.34" fill="#F3DFA0" opacity="0.35"/><circle cx="783.84" cy="942.55" r="1.81" fill="#F3DFA0" opacity="0.29"/><circle cx="906.38" cy="332.62" r="3.14" fill="#F3DFA0" opacity="0.18"/><circle cx="209.24" cy="480.22" r="1.88" fill="#F3DFA0" opacity="0.39"/><circle cx="475.29" cy="279.08" r="2.62" fill="#F3DFA0" opacity="0.15"/><circle cx="132.14" cy="1187.62" r="2.53" fill="#F3DFA0" opacity="0.29"/><circle cx="400.48" cy="870.51" r="1.89" fill="#F3DFA0" opacity="0.47"/><circle cx="587.71" cy="165.12" r="3.15" fill="#F3DFA0" opacity="0.17"/><circle cx="221.84" cy="883.25" r="1.44" fill="#F3DFA0" opacity="0.46"/><circle cx="159.19" cy="467" r="2.45" fill="#F3DFA0" opacity="0.48"/><circle cx="931.23" cy="448.31" r="1.27" fill="#F3DFA0" opacity="0.18"/><circle cx="524.72" cy="384.9" r="3.23" fill="#F3DFA0" opacity="0.5"/><circle cx="52.83" cy="747.41" r="2.83" fill="#F3DFA0" opacity="0.43"/><circle cx="368.54" cy="49.56" r="1.74" fill="#F3DFA0" opacity="0.14"/><circle cx="582.65" cy="116.96" r="3.54" fill="#F3DFA0" opacity="0.28"/><circle cx="823.2" cy="711.85" r="3.05" fill="#F3DFA0" opacity="0.34"/><circle cx="907.07" cy="176.97" r="1.02" fill="#F3DFA0" opacity="0.49"/><circle cx="354.15" cy="798.41" r="1.61" fill="#F3DFA0" opacity="0.41"/><circle cx="327.28" cy="389.38" r="2.47" fill="#F3DFA0" opacity="0.41"/><circle cx="146.51" cy="595.31" r="3.32" fill="#F3DFA0" opacity="0.24"/><circle cx="947.01" cy="1130.79" r="3.07" fill="#F3DFA0" opacity="0.43"/><circle cx="651.32" cy="540.37" r="2.39" fill="#F3DFA0" opacity="0.29"/><circle cx="35.74" cy="1216.1" r="3.15" fill="#F3DFA0" opacity="0.44"/><circle cx="287.19" cy="1144.28" r="2.65" fill="#F3DFA0" opacity="0.38"/><circle cx="59.79" cy="482.47" r="2.05" fill="#F3DFA0" opacity="0.35"/>
+<ellipse id="contact" cx="500" cy="1150" rx="300" ry="33" fill="#000" opacity=".4" filter="url(#soft)"/>
+<g id="fit" transform="translate(-467.213 -531.639) scale(1.934)"><g id="piece" transform=""><g filter="url(#cast)"><circle cx="500" cy="640" r="250" fill="none" stroke="url(#gold)" stroke-width="20"/><circle cx="500" cy="640" r="250" fill="none" stroke="#FFF6DC" stroke-width="3.2" opacity=".5" stroke-dasharray="120 900" stroke-dashoffset="180"/><path d="M404 398Q500 356 596 398L562 430L438 430Z" fill="url(#goldSoft)"/><circle cx="500" cy="368" r="66" fill="url(#goldSoft)"/><circle cx="500" cy="368" r="52" fill="url(#stone)"/><ellipse cx="484.4" cy="349.8" rx="17.68" ry="11.44" fill="#fff" opacity=".55" transform="rotate(-28 484.4 349.8)"/><circle cx="455.57" cy="330.72" r="11" fill="url(#gold)"/><circle cx="544.43" cy="330.72" r="11" fill="url(#gold)"/><circle cx="455.57" cy="405.28" r="11" fill="url(#gold)"/><circle cx="544.43" cy="405.28" r="11" fill="url(#gold)"/></g><path d="M588 280Q594.12 307.88 622 314Q594.12 320.12 588 348Q581.88 320.12 554 314Q581.88 307.88 588 280Z" fill="#FFF8E2" opacity="0.9"/><path d="M324 712Q327.6 728.4 344 732Q327.6 735.6 324 752Q320.4 735.6 304 732Q320.4 728.4 324 712Z" fill="#FFF8E2" opacity="0.6"/></g></g>
+</svg>

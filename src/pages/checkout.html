@@ -1,0 +1,158 @@
+<!--@ {
+  "title": "Checkout — Lotus Gold Jewellery",
+  "desc": "Secure checkout with UPI, cards, net banking and cash on delivery.",
+  "headerClass": "header--solid",
+  "pageScript": "checkout.js"
+} -->
+
+<div class="page-head">
+  <div class="shell">
+    <ul class="crumbs">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="cart.html">Bag</a></li>
+      <li>Checkout</li>
+    </ul>
+    <h1 class="page-head__title">Checkout</h1>
+  </div>
+</div>
+
+<section class="section section--tight">
+  <div class="shell">
+    <div class="checkout-layout" data-checkout hidden>
+
+      <form data-checkout-form novalidate>
+        <div class="checkout-step">
+          <div class="checkout-step__head">
+            <span class="checkout-step__num">1</span>
+            <h2>Contact</h2>
+          </div>
+          <div class="form-grid">
+            <div class="field">
+              <label for="c-name">Full name <span class="req">*</span></label>
+              <input class="input" id="c-name" name="name" type="text" required autocomplete="name">
+              <p class="field__error"></p>
+            </div>
+            <div class="field">
+              <label for="c-phone">Mobile number <span class="req">*</span></label>
+              <input class="input" id="c-phone" name="phone" type="tel" required inputmode="numeric" pattern="[0-9+\- ]{10,15}" autocomplete="tel" data-error="Please enter a valid 10-digit mobile number.">
+              <p class="field__error"></p>
+            </div>
+            <div class="field field--wide">
+              <label for="c-email">Email <span class="req">*</span></label>
+              <input class="input" id="c-email" name="email" type="email" required autocomplete="email" data-error="Please enter a valid email address.">
+              <p class="field__error"></p>
+            </div>
+          </div>
+        </div>
+
+        <div class="checkout-step">
+          <div class="checkout-step__head">
+            <span class="checkout-step__num">2</span>
+            <h2>Delivery address</h2>
+          </div>
+          <div class="form-grid">
+            <div class="field field--wide">
+              <label for="c-address">Address <span class="req">*</span></label>
+              <input class="input" id="c-address" name="address" type="text" required autocomplete="street-address" placeholder="House / street / landmark">
+              <p class="field__error"></p>
+            </div>
+            <div class="field">
+              <label for="c-city">City <span class="req">*</span></label>
+              <input class="input" id="c-city" name="city" type="text" required autocomplete="address-level2">
+              <p class="field__error"></p>
+            </div>
+            <div class="field">
+              <label for="c-pin">PIN code <span class="req">*</span></label>
+              <input class="input" id="c-pin" name="pin" type="text" required inputmode="numeric" pattern="[0-9]{6}" autocomplete="postal-code" data-error="Please enter a valid 6-digit PIN code.">
+              <p class="field__error"></p>
+            </div>
+            <div class="field field--wide">
+              <label for="c-state">State <span class="req">*</span></label>
+              <select class="select" id="c-state" name="state" required>
+                <option value="">Select a state</option>
+                <option>Rajasthan</option>
+                <option>Gujarat</option>
+                <option>Madhya Pradesh</option>
+                <option>Maharashtra</option>
+                <option>Delhi NCR</option>
+                <option>Other</option>
+              </select>
+              <p class="field__error"></p>
+            </div>
+          </div>
+        </div>
+
+        <div class="checkout-step">
+          <div class="checkout-step__head">
+            <span class="checkout-step__num">3</span>
+            <h2>Payment</h2>
+          </div>
+          <div class="choice-grid">
+            <label class="choice">
+              <input type="radio" name="payment" value="upi" checked data-payment="prepaid">
+              <span class="choice__dot"></span>
+              <span class="choice__label">UPI · GPay, PhonePe, Paytm
+                <span class="choice__hint">Pay instantly through Razorpay. Nothing extra.</span>
+              </span>
+            </label>
+            <label class="choice">
+              <input type="radio" name="payment" value="card" data-payment="prepaid">
+              <span class="choice__dot"></span>
+              <span class="choice__label">Card or net banking
+                <span class="choice__hint">Visa, Mastercard, RuPay and all major banks.</span>
+              </span>
+            </label>
+            <label class="choice">
+              <input type="radio" name="payment" value="cod" data-payment="cod">
+              <span class="choice__dot"></span>
+              <span class="choice__label">Cash on delivery
+                <span class="choice__hint">Pay the courier. Adds <span class="rupee" data-cod-fee>₹30</span> to the order.</span>
+              </span>
+            </label>
+          </div>
+        </div>
+
+        <div style="padding-top:var(--sp-5)">
+          <button class="btn btn--block" type="submit" data-place-order>Place order · <span class="rupee" data-btn-total>₹0</span></button>
+          <p class="form-note" style="margin-top:1rem;text-align:center">
+            By placing this order you agree to our 7-day return policy on unworn pieces.
+          </p>
+        </div>
+      </form>
+
+      <aside class="summary">
+        <h2>Order summary</h2>
+        <div data-order-lines></div>
+        <hr class="hairline">
+        <div class="totals-row"><span>Subtotal</span><span class="rupee" data-sum-subtotal>₹0</span></div>
+        <div class="totals-row"><span>Delivery</span><span data-sum-shipping>Free</span></div>
+        <div class="totals-row" data-cod-row hidden><span>COD handling</span><span class="rupee" data-sum-cod>₹30</span></div>
+        <div class="totals-row totals-row--grand"><span>Total</span><strong class="rupee" data-sum-total>₹0</strong></div>
+        <a class="link" href="cart.html" style="justify-content:center">Edit bag</a>
+      </aside>
+
+    </div>
+
+    <div class="form-success" data-order-success hidden style="max-width:640px;margin-inline:auto">
+      <span class="form-success__mark">
+        <svg width="26" height="26" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8.5l3.2 3.2L13 5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </span>
+      <h2 style="font-size:var(--step-3)">Order placed</h2>
+      <p class="muted" data-order-echo></p>
+      <p class="muted" style="font-size:var(--step--2)">
+        This is a demonstration checkout — no payment has been taken and no order has been created.
+        On the live store this step hands off to Shopify's checkout with Razorpay and COD enabled.
+      </p>
+      <div style="display:flex;gap:.6rem;flex-wrap:wrap;justify-content:center">
+        <a class="btn btn--ghost" href="shop.html">Keep shopping</a>
+        <a class="btn btn--wa" data-order-wa target="_blank" rel="noopener">Confirm on WhatsApp</a>
+      </div>
+    </div>
+
+    <div class="empty-state" data-checkout-empty hidden>
+      <img src="assets/img/brand/lotus-mark-plain.svg" alt="" width="72" height="72" style="opacity:.35">
+      <h2 style="font-size:var(--step-2);color:var(--ink)">There's nothing to check out</h2>
+      <a class="btn" href="shop.html">Browse the collection</a>
+    </div>
+  </div>
+</section>

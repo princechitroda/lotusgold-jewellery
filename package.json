@@ -1,0 +1,16 @@
+{
+  "name": "lotusgold-jewellery",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Lotus Gold Jewellery — custom storefront concept build",
+  "scripts": {
+    "build": "node tools/build.mjs",
+    "dev": "node tools/build.mjs --watch & npx --yes serve -l 4173 .",
+    "serve": "npx --yes serve -l 4173 .",
+    "assets": "node tools/gen-assets.mjs && node tools/fit-assets.mjs",
+    "qa": "node tools/qa.mjs"
+  },
+  "devDependencies": {
+    "playwright": "^1.56.1"
+  }
+}

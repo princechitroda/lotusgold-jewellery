@@ -1,0 +1,182 @@
+<!--@ {
+  "title": "Wholesale Enquiry — Lotus Gold Jewellery",
+  "desc": "Wholesale 1gm gold jewellery for shops and resellers across Rajasthan and India. Mixed-design cartons from 50 pieces, tiered rates, dispatch from Banswara.",
+  "pageScript": "wholesale.js"
+} -->
+
+<div class="page-head">
+  <div class="shell">
+    <ul class="crumbs">
+      <li><a href="index.html">Home</a></li>
+      <li>Wholesale</li>
+    </ul>
+    <p class="eyebrow" style="margin-top:1rem">For shops &amp; resellers</p>
+    <h1 class="page-head__title">Buy at wholesale rates</h1>
+    <p class="lede">
+      We supply retail counters, boutiques and online resellers with the same 1gm anti-tarnish
+      pieces we sell in our own stores. Tell us what you sell and we'll send a rate sheet.
+    </p>
+  </div>
+</div>
+
+<section class="section section--tight">
+  <div class="shell">
+    <div class="wholesale-layout">
+
+      <div>
+        <form data-wholesale novalidate>
+          <fieldset class="fieldset" style="margin-bottom:var(--sp-5)">
+            <legend class="fieldset__legend" style="margin-bottom:1rem">Your business</legend>
+            <div class="form-grid">
+              <div class="field">
+                <label for="w-business">Business name <span class="req">*</span></label>
+                <input class="input" id="w-business" name="business" type="text" required autocomplete="organization" placeholder="e.g. Shree Jewellers">
+                <p class="field__error"></p>
+              </div>
+              <div class="field">
+                <label for="w-name">Contact person <span class="req">*</span></label>
+                <input class="input" id="w-name" name="name" type="text" required autocomplete="name" placeholder="Full name">
+                <p class="field__error"></p>
+              </div>
+              <div class="field">
+                <label for="w-phone">Phone / WhatsApp <span class="req">*</span></label>
+                <input class="input" id="w-phone" name="phone" type="tel" required inputmode="numeric" pattern="[0-9+\- ]{10,15}" autocomplete="tel" placeholder="10-digit mobile number" data-error="Please enter a valid 10-digit mobile number.">
+                <p class="field__error"></p>
+              </div>
+              <div class="field">
+                <label for="w-email">Email</label>
+                <input class="input" id="w-email" name="email" type="email" autocomplete="email" placeholder="Optional" data-error="Please enter a valid email address.">
+                <p class="field__error"></p>
+              </div>
+              <div class="field">
+                <label for="w-city">City <span class="req">*</span></label>
+                <input class="input" id="w-city" name="city" type="text" required autocomplete="address-level2" placeholder="e.g. Udaipur">
+                <p class="field__error"></p>
+              </div>
+              <div class="field">
+                <label for="w-state">State <span class="req">*</span></label>
+                <select class="select" id="w-state" name="state" required>
+                  <option value="">Select a state</option>
+                  <option>Rajasthan</option>
+                  <option>Gujarat</option>
+                  <option>Madhya Pradesh</option>
+                  <option>Maharashtra</option>
+                  <option>Delhi NCR</option>
+                  <option>Other</option>
+                </select>
+                <p class="field__error"></p>
+              </div>
+            </div>
+          </fieldset>
+
+          <fieldset class="fieldset" style="margin-bottom:var(--sp-5)">
+            <legend class="fieldset__legend" style="margin-bottom:1rem">What you sell</legend>
+            <div class="choice-grid" style="grid-template-columns:repeat(auto-fit,minmax(220px,1fr))">
+              <label class="choice"><input type="radio" name="businessType" value="Retail shop" required checked><span class="choice__dot"></span><span class="choice__label">Retail shop<span class="choice__hint">A physical counter</span></span></label>
+              <label class="choice"><input type="radio" name="businessType" value="Online reseller"><span class="choice__dot"></span><span class="choice__label">Online reseller<span class="choice__hint">Instagram, marketplaces</span></span></label>
+              <label class="choice"><input type="radio" name="businessType" value="Boutique"><span class="choice__dot"></span><span class="choice__label">Boutique<span class="choice__hint">Clothing or lifestyle store</span></span></label>
+              <label class="choice"><input type="radio" name="businessType" value="Other"><span class="choice__dot"></span><span class="choice__label">Something else<span class="choice__hint">Tell us below</span></span></label>
+            </div>
+          </fieldset>
+
+          <fieldset class="fieldset" style="margin-bottom:var(--sp-5)">
+            <legend class="fieldset__legend" style="margin-bottom:1rem">Order</legend>
+            <div class="form-grid">
+              <div class="field">
+                <label for="w-qty">Expected quantity per order <span class="req">*</span></label>
+                <select class="select" id="w-qty" name="quantity" required>
+                  <option value="">Select a range</option>
+                  <option>50 – 199 pieces</option>
+                  <option>200 – 499 pieces</option>
+                  <option>500 – 999 pieces</option>
+                  <option>1000+ pieces</option>
+                </select>
+                <p class="field__error"></p>
+              </div>
+              <div class="field">
+                <label for="w-contact">Preferred contact <span class="req">*</span></label>
+                <select class="select" id="w-contact" name="contactPreference" required>
+                  <option>WhatsApp</option>
+                  <option>Phone call</option>
+                  <option>Email</option>
+                </select>
+                <p class="field__error"></p>
+              </div>
+              <div class="field field--wide">
+                <label for="w-message">Anything else?</label>
+                <textarea class="textarea" id="w-message" name="message" placeholder="Categories you're most interested in, price points that sell for you, delivery timelines…"></textarea>
+              </div>
+            </div>
+          </fieldset>
+
+          <button class="btn" type="submit">Send enquiry</button>
+          <p class="form-note" style="margin-top:1rem">
+            We reply within one working day. Your details stay with us — we don't share them.
+          </p>
+        </form>
+
+        <div class="form-success" data-wholesale-success hidden>
+          <span class="form-success__mark">
+            <svg width="26" height="26" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8.5l3.2 3.2L13 5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </span>
+          <h2 style="font-size:var(--step-2)">Enquiry received</h2>
+          <p class="muted" data-wholesale-echo></p>
+          <div style="display:flex;gap:.6rem;flex-wrap:wrap;justify-content:center">
+            <a class="btn btn--wa" data-wholesale-wa target="_blank" rel="noopener">Continue on WhatsApp</a>
+            <a class="btn btn--ghost" href="shop.html">Browse the catalogue</a>
+          </div>
+        </div>
+
+        <div class="section--tight" style="padding-bottom:0">
+          <h2 style="font-size:var(--step-2);margin-bottom:1rem">Rate tiers</h2>
+          <table class="tier-table">
+            <thead>
+              <tr><th>Order size</th><th>Mix</th><th>Discount off retail</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>50 – 199 pieces</td><td>Any 3 categories</td><td>25%</td></tr>
+              <tr><td>200 – 499 pieces</td><td>Any categories</td><td>35%</td></tr>
+              <tr><td>500 – 999 pieces</td><td>Any categories</td><td>42%</td></tr>
+              <tr><td>1000+ pieces</td><td>Custom carton</td><td>Talk to us</td></tr>
+            </tbody>
+          </table>
+          <p class="form-note" style="margin-top:.8rem">
+            Indicative rates. Final pricing depends on the mix — heavier bridal sets sit at a
+            different margin from everyday rings.
+          </p>
+        </div>
+      </div>
+
+      <aside class="aside-card">
+        <h3>How wholesale works here</h3>
+        <ul>
+          <li>
+            <svg width="15" height="15" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8.5l3.2 3.2L13 5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            <span><strong style="font-weight:400;color:var(--ink)">Minimum 50 pieces.</strong> Mix categories freely inside a carton.</span>
+          </li>
+          <li>
+            <svg width="15" height="15" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8.5l3.2 3.2L13 5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            <span><strong style="font-weight:400;color:var(--ink)">Same stock as our counters.</strong> Nothing is made down for wholesale.</span>
+          </li>
+          <li>
+            <svg width="15" height="15" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8.5l3.2 3.2L13 5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            <span><strong style="font-weight:400;color:var(--ink)">Dispatch from Banswara</strong> within 3–5 working days of payment.</span>
+          </li>
+          <li>
+            <svg width="15" height="15" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8.5l3.2 3.2L13 5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            <span><strong style="font-weight:400;color:var(--ink)">GST invoice</strong> on every wholesale order.</span>
+          </li>
+          <li>
+            <svg width="15" height="15" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8.5l3.2 3.2L13 5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            <span><strong style="font-weight:400;color:var(--ink)">Visit the counter.</strong> Bulk buyers are served at the Sagwara store.</span>
+          </li>
+        </ul>
+        <hr class="hairline">
+        <p class="muted" style="font-size:var(--step--1)">Prefer to talk it through?</p>
+        <a class="btn btn--wa btn--block" href="https://wa.me/919876543210?text=Hi%20Lotus%20Gold%2C%20I%27d%20like%20wholesale%20rates." target="_blank" rel="noopener">WhatsApp us</a>
+        <a class="btn btn--light btn--block" href="tel:+919876543210">Call +91 98765 43210</a>
+      </aside>
+
+    </div>
+  </div>
+</section>
