@@ -1,0 +1,67 @@
+# Publishes the storefront demo to GitHub Pages.
+#
+# One-time setup: repo Settings -> Pages -> Source: "GitHub Actions".
+# After that every push to this branch redeploys.
+#
+# The site is plain static files and tools/build.mjs uses only Node built-ins,
+# so there is nothing to install.
+
+name: Deploy demo to GitHub Pages
+
+on:
+  push:
+    branches: ['claude/lotus-gold-jewellery-site-fdsosh']
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+# Never let two deploys race; always finish the newest.
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: Assemble pages from src/
+        run: node tools/build.mjs
+
+      - name: Fail if the committed HTML is stale
+        run: |
+          if ! git diff --quiet -- '*.html'; then
+            echo "::error::Built HTML differs from what is committed. Run 'npm run build' and commit the result."
+            git diff --stat -- '*.html'
+            exit 1
+          fi
+
+      - name: Collect the static site
+        run: |
+          mkdir -p _site
+          cp ./*.html _site/
+          cp -r assets _site/
+          # Stop Pages running the files through Jekyll.
+          touch _site/.nojekyll
+
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4

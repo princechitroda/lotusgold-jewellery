@@ -18,6 +18,8 @@ double-clicking `index.html`** — the fonts are self-hosted, and Chrome refuses
 from a `file://` page. Everything else works either way; from the filesystem you'd just get
 the fallback typefaces.
 
+**Live demo:** https://princechitroda.github.io/lotusgold-jewellery/
+
 ---
 
 ## What's here
@@ -159,6 +161,21 @@ They're variable fonts (`wght@300..700`), so one file per family and style cover
 in the design and comes in smaller than the static instances would. Latin and latin-ext only —
 latin-ext is what carries ₹ (U+20B9). 184 KB total across six faces, `font-display: swap`, with
 the two faces that set the first paint preloaded.
+
+---
+
+## Deploying
+
+The site is static, so GitHub Pages serves it as-is. `.github/workflows/deploy-pages.yml`
+rebuilds `src/` and publishes on every push to the default branch.
+
+One-time setup: **Settings → Pages → Source: GitHub Actions**. After that it is automatic.
+
+The workflow fails the build if the committed HTML has drifted from `src/`, so the deployed
+site can never quietly disagree with the source.
+
+All paths in the build are relative, so the site works from a subpath
+(`/lotusgold-jewellery/`) as well as from a domain root — verified, no 404s.
 
 ---
 
